@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tournament Bracket • Knockout with Prizes & Winners</title>
+    <title>Tournament Bracket • Winners & Lost Players Brackets</title>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -60,64 +60,210 @@
             margin-bottom: 15px;
         }
         
-        .winners-list {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 15px;
-        }
-        
-        .winner-record {
+        .champion-section, .runnerup-section {
             background: rgba(255, 215, 0, 0.1);
-            border: 1px solid #ffd700;
             padding: 15px;
             border-radius: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ffd700;
+        }
+        
+        .runnerup-section {
+            background: rgba(192, 192, 192, 0.1);
+            border-color: #c0c0c0;
+        }
+        
+        .section-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 10px;
             display: flex;
             align-items: center;
-            gap: 15px;
-            position: relative;
+            gap: 10px;
         }
         
-        .winner-record .trophy {
-            font-size: 40px;
+        .section-title .icon {
+            font-size: 30px;
         }
         
-        .winner-info {
+        .champion-section .section-title {
+            color: #ffd700;
+        }
+        
+        .runnerup-section .section-title {
+            color: #c0c0c0;
+        }
+        
+        .editable-name {
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px dashed #ffd700;
+            padding: 10px;
+            border-radius: 5px;
+            color: #ffd700;
+            font-size: 18px;
+            font-weight: bold;
+            width: 100%;
+            margin: 5px 0;
+            text-align: center;
+        }
+        
+        .runnerup-section .editable-name {
+            border-color: #c0c0c0;
+            color: #c0c0c0;
+        }
+        
+        .editable-name:focus {
+            border-style: solid;
+            outline: none;
+            background: rgba(0, 0, 0, 0.7);
+        }
+        
+        .admin-note-text {
+            color: #aaa;
+            font-size: 13px;
+            margin-top: 8px;
+            font-style: italic;
+        }
+        
+        /* History Sections */
+        .history-section {
+            margin-top: 25px;
+            border-top: 2px solid #ffd700;
+            padding-top: 20px;
+        }
+        
+        .history-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 15px;
+        }
+        
+        .history-column {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 15px;
+            border-radius: 10px;
+        }
+        
+        .history-column h4 {
+            text-align: center;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+        
+        .champion-history h4 {
+            color: #ffd700;
+        }
+        
+        .runnerup-history h4 {
+            color: #c0c0c0;
+        }
+        
+        .history-record {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .champion-history .history-record {
+            border-left: 3px solid #ffd700;
+        }
+        
+        .runnerup-history .history-record {
+            border-left: 3px solid #c0c0c0;
+        }
+        
+        .history-icon {
+            font-size: 24px;
+        }
+        
+        .history-info {
             flex: 1;
         }
         
-        .winner-name {
-            font-size: 20px;
+        .history-name {
             font-weight: bold;
-            color: #ffd700;
-            margin-bottom: 5px;
+            font-size: 16px;
         }
         
-        .winner-details {
-            font-size: 12px;
+        .champion-history .history-name {
+            color: #ffd700;
+        }
+        
+        .runnerup-history .history-name {
+            color: #c0c0c0;
+        }
+        
+        .history-details {
+            font-size: 11px;
             color: #aaa;
         }
         
-        .edit-winner-btn {
+        .history-actions {
+            display: flex;
+            gap: 5px;
+        }
+        
+        .history-actions button {
+            padding: 4px 8px;
+            font-size: 11px;
+            border-radius: 3px;
+        }
+        
+        .edit-btn {
             background: #2196F3;
             color: white;
             border: none;
-            padding: 5px 10px;
-            border-radius: 5px;
             cursor: pointer;
-            font-size: 12px;
-            margin-top: 5px;
         }
         
-        .delete-winner-btn {
+        .delete-btn {
             background: #e94560;
             color: white;
             border: none;
-            padding: 5px 10px;
-            border-radius: 5px;
             cursor: pointer;
-            font-size: 12px;
-            margin-top: 5px;
-            margin-left: 5px;
+        }
+        
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .tab-btn {
+            padding: 12px 30px;
+            background: #16213e;
+            color: white;
+            border: 2px solid #0f3460;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .tab-btn.active {
+            background: #ffd700;
+            color: #000;
+            border-color: #ffd700;
+        }
+        
+        .tab-btn.winners.active {
+            background: #4caf50;
+            border-color: #4caf50;
+            color: white;
+        }
+        
+        .tab-btn.lost.active {
+            background: #e94560;
+            border-color: #e94560;
+            color: white;
         }
         
         /* Host Panel */
@@ -203,11 +349,6 @@
         .prize-card.second {
             border-color: #c0c0c0;
             box-shadow: 0 0 15px rgba(192, 192, 192, 0.3);
-        }
-        
-        .prize-card.third {
-            border-color: #cd7f32;
-            box-shadow: 0 0 10px rgba(205, 127, 50, 0.3);
         }
         
         .prize-position {
@@ -311,10 +452,6 @@
             min-width: 200px;
         }
         
-        select {
-            min-width: 150px;
-        }
-        
         button {
             padding: 10px 20px;
             background: #e94560;
@@ -396,7 +533,15 @@
             font-weight: bold;
         }
         
-        /* Tournament Info Bar */
+        .lost-badge {
+            background: #e94560;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+        
         .tournament-info {
             background: #16213e;
             padding: 15px 20px;
@@ -426,7 +571,6 @@
             font-size: 16px;
         }
         
-        /* Bracket Area */
         .bracket-area {
             background: #16213e;
             padding: 30px;
@@ -460,11 +604,20 @@
             border-radius: 5px;
         }
         
+        .lost-round-label {
+            background: #e94560;
+        }
+        
         .match-box {
             background: #0f3460;
             border: 2px solid #1a1a2e;
             border-radius: 10px;
             padding: 10px;
+        }
+        
+        .match-box.lost-match {
+            border-color: #e94560;
+            background: rgba(233, 69, 96, 0.1);
         }
         
         .match-box.champion {
@@ -493,6 +646,11 @@
             font-weight: bold;
         }
         
+        .player-row.eliminated {
+            background: #e94560;
+            opacity: 0.7;
+        }
+        
         .match-score {
             font-weight: bold;
             color: #ffd700;
@@ -513,7 +671,6 @@
             font-size: 18px;
         }
         
-        /* Scoreboard */
         .scoreboard {
             background: #16213e;
             padding: 20px;
@@ -578,22 +735,73 @@
         
         .paid-yes { background: #4caf50; color: white; }
         .paid-no { background: #e94560; color: white; }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 5px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+        
+        .status-active { background: #4caf50; color: white; }
+        .status-eliminated { background: #e94560; color: white; }
+        .status-winner { background: #ffd700; color: #000; }
     </style>
 </head>
 <body>
     <div class="container">
-        <h1>🏆 Tournament Knockout Bracket</h1>
-        <p class="subtitle">Single Elimination • Prize Management • Hall of Fame • Auto-Save</p>
+        <h1>🏆 Tournament Bracket System</h1>
+        <p class="subtitle">Winners & Lost Players Brackets • Prize Management • Auto-Save</p>
         
-        <!-- Hall of Fame - Permanent Winners -->
+        <!-- Hall of Fame -->
         <div class="hall-of-fame">
-            <h3>🏆 Hall of Fame - Tournament Champions</h3>
-            <div class="winners-list" id="winnersHallOfFame">
-                <div style="color:#aaa; text-align:center; width:100%;">No champions yet. Complete a tournament to add winners!</div>
+            <h3>🏆 Hall of Fame - Champions & Records</h3>
+            
+            <!-- Champion Section -->
+            <div class="champion-section">
+                <div class="section-title">
+                    <span class="icon">👑</span>
+                    <span>Tournament Champion (1st Place)</span>
+                </div>
+                <input type="text" class="editable-name" id="championName" placeholder="Enter champion name..." onchange="saveHallOfFameNames()">
+                <div class="admin-note-text">✏️ You can edit the champion name directly above</div>
+            </div>
+            
+            <!-- Runner-Up Section -->
+            <div class="runnerup-section">
+                <div class="section-title">
+                    <span class="icon">🥈</span>
+                    <span>Runner-Up (2nd Place)</span>
+                </div>
+                <input type="text" class="editable-name" id="runnerupName" placeholder="Enter runner-up name..." onchange="saveHallOfFameNames()">
+                <div class="admin-note-text">✏️ You can edit the runner-up name directly above</div>
+            </div>
+            
+            <!-- History Records - Separate Champion and Runner-Up -->
+            <div class="history-section">
+                <h3 style="text-align:center;">📜 Previous Tournament Records</h3>
+                <div class="history-grid">
+                    <!-- Champions History -->
+                    <div class="history-column champion-history">
+                        <h4>👑 Champions (1st Place)</h4>
+                        <div id="championsHistoryList">
+                            <div style="color:#aaa; text-align:center; padding:20px;">No champions yet</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Runner-Ups History -->
+                    <div class="history-column runnerup-history">
+                        <h4>🥈 Runner-Ups (2nd Place)</h4>
+                        <div id="runnerupsHistoryList">
+                            <div style="color:#aaa; text-align:center; padding:20px;">No runner-ups yet</div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
         
-        <!-- Host & Co-Host Panel -->
+        <!-- Host Panel -->
         <div class="host-panel">
             <h3>👑 Tournament Management</h3>
             <div class="host-grid">
@@ -608,7 +816,7 @@
             </div>
         </div>
         
-        <!-- Prize Pool Section -->
+        <!-- Prize Pool -->
         <div class="prize-pool">
             <h3>💰 Prize Pool</h3>
             <div class="prize-grid" id="prizeGrid"></div>
@@ -616,35 +824,27 @@
             <div class="total-prize" id="totalPrize">Total Prize Pool: $0</div>
         </div>
         
-        <!-- Tournament Info Bar -->
+        <!-- Tournament Info -->
         <div class="tournament-info">
             <div class="info-item">
                 <span>👑</span>
-                <div>
-                    <div class="info-label">Host</div>
-                    <div class="info-value" id="displayHost">-</div>
-                </div>
+                <div><div class="info-label">Host</div><div class="info-value" id="displayHost">-</div></div>
             </div>
             <div class="info-item">
                 <span>🤝</span>
-                <div>
-                    <div class="info-label">Co-Host</div>
-                    <div class="info-value" id="displayCoHost">-</div>
-                </div>
+                <div><div class="info-label">Co-Host</div><div class="info-value" id="displayCoHost">-</div></div>
             </div>
             <div class="info-item">
                 <span>👥</span>
-                <div>
-                    <div class="info-label">Total Players</div>
-                    <div class="info-value" id="totalPlayers">0</div>
-                </div>
+                <div><div class="info-label">Total Players</div><div class="info-value" id="totalPlayers">0</div></div>
             </div>
             <div class="info-item">
-                <span>💰</span>
-                <div>
-                    <div class="info-label">Prize Pool</div>
-                    <div class="info-value" id="prizePoolDisplay">$0</div>
-                </div>
+                <span>✅</span>
+                <div><div class="info-label">Active</div><div class="info-value" id="activePlayers">0</div></div>
+            </div>
+            <div class="info-item">
+                <span>💔</span>
+                <div><div class="info-label">Lost Players</div><div class="info-value" id="eliminatedPlayers">0</div></div>
             </div>
         </div>
         
@@ -659,22 +859,38 @@
             <div id="playersList" class="players-tags"></div>
         </div>
         
-        <!-- Knockout Bracket -->
-        <h2>🏆 Knockout Stage</h2>
-        <div class="bracket-area">
-            <div id="bracketDisplay"></div>
+        <!-- Bracket Tabs -->
+        <div class="tabs">
+            <button class="tab-btn winners active" onclick="switchBracket('winners')">🏆 Winners Bracket</button>
+            <button class="tab-btn lost" onclick="switchBracket('lost')">💔 Lost Players Bracket</button>
         </div>
         
-        <!-- Current Tournament Winners -->
-        <div id="winnersDisplay" style="display:none; background:#16213e; padding:20px; border-radius:10px; margin-bottom:30px;">
-            <h2>🎉 Current Tournament Winners</h2>
-            <div id="winnersList" style="display:flex; gap:20px; flex-wrap:wrap; justify-content:center;"></div>
-            <div style="text-align:center; margin-top:15px;">
-                <button class="gold" onclick="saveWinnersToHallOfFame()">💾 Save Winners to Hall of Fame</button>
+        <!-- Winners Bracket -->
+        <div id="winnersBracketSection">
+            <h2>🏆 Winners Bracket</h2>
+            <div class="bracket-area">
+                <div id="winnersBracket"></div>
             </div>
         </div>
         
-        <!-- Stats Scoreboard -->
+        <!-- Lost Players Bracket -->
+        <div id="lostBracketSection" style="display:none;">
+            <h2>💔 Lost Players Bracket</h2>
+            <div class="bracket-area">
+                <div id="lostBracket"></div>
+            </div>
+        </div>
+        
+        <!-- Tournament Results -->
+        <div id="winnersDisplay" style="display:none; background:#16213e; padding:20px; border-radius:10px; margin-bottom:30px;">
+            <h2>🎉 Tournament Results</h2>
+            <div id="winnersList" style="display:flex; gap:20px; flex-wrap:wrap; justify-content:center;"></div>
+            <div style="text-align:center; margin-top:15px;">
+                <button class="gold" onclick="saveAllToHallOfFame()">💾 Save Results & Update Hall of Fame</button>
+            </div>
+        </div>
+        
+        <!-- Scoreboard -->
         <h2>📋 Player Stats • Payment & Scoreboard (Max: 15 Points)</h2>
         <div class="scoreboard">
             <table>
@@ -682,6 +898,7 @@
                     <tr>
                         <th>#</th>
                         <th>Player Name</th>
+                        <th>Status</th>
                         <th>P</th>
                         <th>W</th>
                         <th>D</th>
@@ -698,161 +915,218 @@
     </div>
 
     <script>
-        // Load data from localStorage
         function loadData() {
-            let saved = localStorage.getItem('tournamentData');
+            let saved = localStorage.getItem('tournamentDataV5');
             if (saved) {
                 let data = JSON.parse(saved);
                 players = data.players || [];
-                matches = data.matches || [];
+                winnersMatches = data.winnersMatches || [];
+                lostMatches = data.lostMatches || [];
                 prizes = data.prizes || [
                     { position: '1st', emoji: '🥇', amount: '500', class: 'first' },
                     { position: '2nd', emoji: '🥈', amount: '300', class: 'second' }
                 ];
                 hostInfo = data.hostInfo || { host: 'Admin', coHost: 'Moderator' };
+                currentBracket = data.currentBracket || 'winners';
+                championName = data.championName || '';
+                runnerupName = data.runnerupName || '';
                 return true;
             }
             return false;
         }
         
-        // Save all data to localStorage
         function saveAllData() {
-            // Update host info from inputs
             hostInfo.host = document.getElementById('hostName').value || 'Admin';
             hostInfo.coHost = document.getElementById('coHostName').value || 'Moderator';
             
-            // Update prize amounts from inputs
             prizes.forEach((prize, index) => {
                 let input = document.getElementById('prizeAmount' + index);
-                if (input) {
-                    prize.amount = input.value || '0';
-                }
+                if (input) prize.amount = input.value || '0';
             });
             
             let data = {
                 players: players,
-                matches: matches,
+                winnersMatches: winnersMatches,
+                lostMatches: lostMatches,
                 prizes: prizes,
-                hostInfo: hostInfo
+                hostInfo: hostInfo,
+                currentBracket: currentBracket,
+                championName: championName,
+                runnerupName: runnerupName
             };
             
-            localStorage.setItem('tournamentData', JSON.stringify(data));
+            localStorage.setItem('tournamentDataV5', JSON.stringify(data));
             
-            // Update displays
             document.getElementById('displayHost').textContent = hostInfo.host;
             document.getElementById('displayCoHost').textContent = hostInfo.coHost;
             updatePrizeTotal();
         }
         
+        function saveHallOfFameNames() {
+            championName = document.getElementById('championName').value;
+            runnerupName = document.getElementById('runnerupName').value;
+            saveAllData();
+        }
+        
         let players = [];
-        let matches = [];
+        let winnersMatches = [];
+        let lostMatches = [];
+        let currentBracket = 'winners';
         let prizes = [
             { position: '1st', emoji: '🥇', amount: '500', class: 'first' },
             { position: '2nd', emoji: '🥈', amount: '300', class: 'second' }
         ];
         const MAX_SCORE = 15;
-        
-        // Hall of Fame
-        let hallOfFame = JSON.parse(localStorage.getItem('tournamentHallOfFame') || '[]');
-        
-        // Host info
+        let championsHistory = JSON.parse(localStorage.getItem('championsHistory') || '[]');
+        let runnerupsHistory = JSON.parse(localStorage.getItem('runnerupsHistory') || '[]');
         let hostInfo = { host: 'Admin', coHost: 'Moderator' };
+        let championName = '';
+        let runnerupName = '';
         
-        // Load saved data on startup
-        if (loadData()) {
-            // Data loaded successfully
+        if (loadData()) {}
+        
+        function switchBracket(type) {
+            currentBracket = type;
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            if (type === 'winners') {
+                document.querySelector('.tab-btn.winners').classList.add('active');
+                document.getElementById('winnersBracketSection').style.display = 'block';
+                document.getElementById('lostBracketSection').style.display = 'none';
+            } else {
+                document.querySelector('.tab-btn.lost').classList.add('active');
+                document.getElementById('winnersBracketSection').style.display = 'none';
+                document.getElementById('lostBracketSection').style.display = 'block';
+            }
+            saveAllData();
         }
         
-        // Update host info display
         function updateHostDisplay() {
             document.getElementById('hostName').value = hostInfo.host;
             document.getElementById('coHostName').value = hostInfo.coHost;
             document.getElementById('displayHost').textContent = hostInfo.host;
             document.getElementById('displayCoHost').textContent = hostInfo.coHost;
+            document.getElementById('championName').value = championName;
+            document.getElementById('runnerupName').value = runnerupName;
         }
         
-        // Save winners to Hall of Fame
-        function saveWinnersToHallOfFame() {
-            let winners = players.filter(p => p.prize !== null);
-            if (winners.length === 0) {
-                alert('No winners to save! Complete the tournament first.');
-                return;
-            }
+        function saveAllToHallOfFame() {
+            let champion = document.getElementById('championName').value.trim();
+            let runnerup = document.getElementById('runnerupName').value.trim();
             
-            winners.forEach(winner => {
-                let prizeIndex = prizes.findIndex(pr => pr.position + ' Place' === winner.prize);
-                let prizeAmount = prizeIndex >= 0 ? prizes[prizeIndex].amount : '0';
-                
-                hallOfFame.push({
-                    id: Date.now() + Math.random(),
-                    name: winner.name,
-                    position: winner.prize,
-                    prizeAmount: prizeAmount,
+            if (champion) {
+                championsHistory.push({
+                    id: Date.now(),
+                    name: champion,
+                    prizeAmount: prizes[0] ? prizes[0].amount : '0',
                     date: new Date().toLocaleDateString(),
                     host: hostInfo.host,
                     coHost: hostInfo.coHost
                 });
-            });
+                localStorage.setItem('championsHistory', JSON.stringify(championsHistory));
+            }
             
-            localStorage.setItem('tournamentHallOfFame', JSON.stringify(hallOfFame));
-            renderHallOfFame();
-            alert('Winners saved to Hall of Fame!');
+            if (runnerup) {
+                runnerupsHistory.push({
+                    id: Date.now() + 1,
+                    name: runnerup,
+                    prizeAmount: prizes[1] ? prizes[1].amount : '0',
+                    date: new Date().toLocaleDateString(),
+                    host: hostInfo.host,
+                    coHost: hostInfo.coHost
+                });
+                localStorage.setItem('runnerupsHistory', JSON.stringify(runnerupsHistory));
+            }
+            
+            renderHistoryLists();
+            alert('Hall of Fame updated successfully!');
         }
         
-        // Edit Hall of Fame winner
-        function editWinner(id) {
-            let winner = hallOfFame.find(w => w.id === id);
-            if (!winner) return;
-            
-            let newName = prompt('Edit winner name:', winner.name);
+        function editChampion(id) {
+            let record = championsHistory.find(r => r.id === id);
+            if (!record) return;
+            let newName = prompt('Edit champion name:', record.name);
             if (newName && newName.trim()) {
-                winner.name = newName.trim();
-                localStorage.setItem('tournamentHallOfFame', JSON.stringify(hallOfFame));
-                renderHallOfFame();
+                record.name = newName.trim();
+                localStorage.setItem('championsHistory', JSON.stringify(championsHistory));
+                renderHistoryLists();
             }
         }
         
-        // Delete Hall of Fame winner
-        function deleteWinner(id) {
-            if (confirm('Remove this winner from Hall of Fame?')) {
-                hallOfFame = hallOfFame.filter(w => w.id !== id);
-                localStorage.setItem('tournamentHallOfFame', JSON.stringify(hallOfFame));
-                renderHallOfFame();
+        function deleteChampion(id) {
+            if (confirm('Remove this champion record?')) {
+                championsHistory = championsHistory.filter(r => r.id !== id);
+                localStorage.setItem('championsHistory', JSON.stringify(championsHistory));
+                renderHistoryLists();
             }
         }
         
-        // Render Hall of Fame
-        function renderHallOfFame() {
-            let div = document.getElementById('winnersHallOfFame');
-            
-            if (hallOfFame.length === 0) {
-                div.innerHTML = '<div style="color:#aaa; text-align:center; width:100%;">No champions yet. Complete a tournament and save winners!</div>';
-                return;
+        function editRunnerup(id) {
+            let record = runnerupsHistory.find(r => r.id === id);
+            if (!record) return;
+            let newName = prompt('Edit runner-up name:', record.name);
+            if (newName && newName.trim()) {
+                record.name = newName.trim();
+                localStorage.setItem('runnerupsHistory', JSON.stringify(runnerupsHistory));
+                renderHistoryLists();
             }
-            
-            div.innerHTML = hallOfFame.map(winner => {
-                let emoji = winner.position === '1st Place' ? '🥇' : 
-                           winner.position === '2nd Place' ? '🥈' : '🏅';
-                
-                return `
-                    <div class="winner-record">
-                        <div class="trophy">${emoji}</div>
-                        <div class="winner-info">
-                            <div class="winner-name">${winner.name}</div>
-                            <div class="winner-details">
-                                ${winner.position} • ${winner.prizeAmount}<br>
-                                Date: ${winner.date}<br>
-                                Host: ${winner.host} | Co-Host: ${winner.coHost}
+        }
+        
+        function deleteRunnerup(id) {
+            if (confirm('Remove this runner-up record?')) {
+                runnerupsHistory = runnerupsHistory.filter(r => r.id !== id);
+                localStorage.setItem('runnerupsHistory', JSON.stringify(runnerupsHistory));
+                renderHistoryLists();
+            }
+        }
+        
+        function renderHistoryLists() {
+            // Champions list
+            let champDiv = document.getElementById('championsHistoryList');
+            if (championsHistory.length === 0) {
+                champDiv.innerHTML = '<div style="color:#aaa; text-align:center; padding:20px;">No champions yet</div>';
+            } else {
+                champDiv.innerHTML = championsHistory.map(record => `
+                    <div class="history-record">
+                        <div class="history-icon">👑</div>
+                        <div class="history-info">
+                            <div class="history-name">${record.name}</div>
+                            <div class="history-details">
+                                Prize: ${record.prizeAmount} | ${record.date}<br>
+                                Host: ${record.host} | Co-Host: ${record.coHost}
                             </div>
-                            <button class="edit-winner-btn" onclick="editWinner(${winner.id})">✏️ Edit</button>
-                            <button class="delete-winner-btn" onclick="deleteWinner(${winner.id})">🗑️ Delete</button>
+                        </div>
+                        <div class="history-actions">
+                            <button class="edit-btn" onclick="editChampion(${record.id})">✏️</button>
+                            <button class="delete-btn" onclick="deleteChampion(${record.id})">🗑️</button>
                         </div>
                     </div>
-                `;
-            }).join('');
+                `).join('');
+            }
+            
+            // Runner-ups list
+            let runDiv = document.getElementById('runnerupsHistoryList');
+            if (runnerupsHistory.length === 0) {
+                runDiv.innerHTML = '<div style="color:#aaa; text-align:center; padding:20px;">No runner-ups yet</div>';
+            } else {
+                runDiv.innerHTML = runnerupsHistory.map(record => `
+                    <div class="history-record">
+                        <div class="history-icon">🥈</div>
+                        <div class="history-info">
+                            <div class="history-name">${record.name}</div>
+                            <div class="history-details">
+                                Prize: ${record.prizeAmount} | ${record.date}<br>
+                                Host: ${record.host} | Co-Host: ${record.coHost}
+                            </div>
+                        </div>
+                        <div class="history-actions">
+                            <button class="edit-btn" onclick="editRunnerup(${record.id})">✏️</button>
+                            <button class="delete-btn" onclick="deleteRunnerup(${record.id})">🗑️</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
         }
         
-        // Add prize position
         function addPrize() {
             let positionNum = prizes.length + 1;
             let positionText = positionNum + 'th';
@@ -860,21 +1134,16 @@
             else if (positionNum === 2) positionText = '2nd';
             else if (positionNum === 3) positionText = '3rd';
             
-            let emoji = '🎖️';
-            if (positionNum === 3) emoji = '🥉';
-            
             prizes.push({
                 position: positionText,
-                emoji: emoji,
+                emoji: '🎖️',
                 amount: '100',
                 class: positionNum === 3 ? 'third' : ''
             });
-            
             renderPrizes();
             saveAllData();
         }
         
-        // Remove prize position
         function removePrize(index) {
             if (prizes.length <= 2) {
                 alert('Must have at least 1st and 2nd place prizes');
@@ -885,65 +1154,42 @@
             saveAllData();
         }
         
-        // Render prizes
         function renderPrizes() {
             let grid = document.getElementById('prizeGrid');
-            let html = '';
-            
-            prizes.forEach((prize, index) => {
-                html += `
-                    <div class="prize-card ${prize.class}">
-                        ${index >= 2 ? `<button class="remove-prize-btn" onclick="removePrize(${index})">✕</button>` : ''}
-                        <div class="prize-position">${prize.emoji}</div>
-                        <div class="prize-label">${prize.position} Place</div>
-                        <input type="text" class="prize-input" id="prizeAmount${index}" 
-                               value="${prize.amount}" onchange="saveAllData()" 
-                               placeholder="Prize (text/number)">
-                    </div>
-                `;
-            });
-            
-            grid.innerHTML = html;
+            grid.innerHTML = prizes.map((prize, index) => `
+                <div class="prize-card ${prize.class}">
+                    ${index >= 2 ? `<button class="remove-prize-btn" onclick="removePrize(${index})">✕</button>` : ''}
+                    <div class="prize-position">${prize.emoji}</div>
+                    <div class="prize-label">${prize.position} Place</div>
+                    <input type="text" class="prize-input" id="prizeAmount${index}" 
+                           value="${prize.amount}" onchange="saveAllData()" placeholder="Prize">
+                </div>
+            `).join('');
             updatePrizeTotal();
         }
         
-        // Update total prize pool
         function updatePrizeTotal() {
-            let totalText = prizes.map(p => p.amount).join(' + ');
-            document.getElementById('totalPrize').textContent = 'Prize Pool: ' + totalText;
-            
-            // Try to calculate numeric total
             let numericTotal = 0;
             let allNumeric = true;
             prizes.forEach(p => {
                 let num = parseFloat(p.amount);
-                if (!isNaN(num)) {
-                    numericTotal += num;
-                } else {
-                    allNumeric = false;
-                }
+                if (!isNaN(num)) numericTotal += num;
+                else allNumeric = false;
             });
             
             if (allNumeric) {
-                document.getElementById('prizePoolDisplay').textContent = '$' + numericTotal;
+                document.getElementById('totalPrize').textContent = 'Total Prize Pool: $' + numericTotal;
             } else {
-                document.getElementById('prizePoolDisplay').textContent = totalText;
+                document.getElementById('totalPrize').textContent = 'Prize Pool: ' + prizes.map(p => p.amount).join(' + ');
             }
         }
         
-        // Add player
         function addPlayer() {
             let input = document.getElementById('playerInput');
             let name = input.value.trim();
-            
-            if (name === '') {
-                alert('Please enter a player name');
-                return;
-            }
-            
+            if (!name) { alert('Please enter a player name'); return; }
             if (players.find(p => p.name.toLowerCase() === name.toLowerCase())) {
-                alert('Player already exists');
-                return;
+                alert('Player already exists'); return;
             }
             
             players.push({
@@ -951,11 +1197,9 @@
                 name: name,
                 paid: false,
                 score: 0,
-                played: 0,
-                won: 0,
-                drawn: 0,
-                lost: 0,
-                prize: null
+                played: 0, won: 0, drawn: 0, lost: 0,
+                prize: null,
+                status: 'active'
             });
             
             input.value = '';
@@ -963,54 +1207,39 @@
             updateDisplay();
         }
         
-        // Remove player
         function removePlayer(id) {
-            if (matches.length > 0) {
-                if (confirm('Removing a player will reset the bracket. Continue?')) {
-                    matches = [];
-                } else {
-                    return;
-                }
+            if (winnersMatches.length > 0 || lostMatches.length > 0) {
+                if (confirm('Removing a player will reset brackets. Continue?')) {
+                    winnersMatches = []; lostMatches = [];
+                } else return;
             }
-            
             players = players.filter(p => p.id !== id);
             saveAllData();
             updateDisplay();
         }
         
-        // Generate knockout bracket
         function generateBracket() {
-            if (players.length < 2) {
-                alert('Need at least 2 players to generate a bracket');
-                return;
-            }
+            if (players.length < 2) { alert('Need at least 2 players'); return; }
             
             players.forEach(p => {
                 p.played = 0; p.won = 0; p.drawn = 0; p.lost = 0;
-                p.prize = null;
+                p.prize = null; p.status = 'active';
             });
             
             let shuffled = [...players].sort(() => Math.random() - 0.5);
+            winnersMatches = [];
+            lostMatches = [];
             
-            matches = [];
             for (let i = 0; i < shuffled.length; i += 2) {
                 if (i + 1 < shuffled.length) {
-                    matches.push({
-                        round: 1,
-                        player1: shuffled[i],
-                        player2: shuffled[i + 1],
-                        winner: null,
-                        score1: null,
-                        score2: null
+                    winnersMatches.push({
+                        round: 1, player1: shuffled[i], player2: shuffled[i + 1],
+                        winner: null, loser: null, score1: null, score2: null
                     });
                 } else {
-                    matches.push({
-                        round: 1,
-                        player1: shuffled[i],
-                        player2: { id: -1, name: 'BYE' },
-                        winner: shuffled[i].id,
-                        score1: null,
-                        score2: null
+                    winnersMatches.push({
+                        round: 1, player1: shuffled[i], player2: { id: -1, name: 'BYE' },
+                        winner: shuffled[i].id, loser: null, score1: null, score2: null
                     });
                 }
             }
@@ -1019,10 +1248,10 @@
             updateDisplay();
         }
         
-        // Select knockout winner
-        function pickWinner(matchIndex, playerId) {
+        function pickWinner(matchIndex, playerId, bracketType) {
             if (playerId === -1) return;
             
+            let matches = bracketType === 'winners' ? winnersMatches : lostMatches;
             let match = matches[matchIndex];
             let winner = players.find(p => p.id === playerId);
             let loser = match.player1.id === playerId ? match.player2 : match.player1;
@@ -1035,12 +1264,20 @@
                 if (match.score1 <= match.score2) match.score1 = match.score2 + 1;
             }
             match.winner = playerId;
+            match.loser = loser.id !== -1 ? loser.id : null;
             
             if (winner && loser && loser.id !== -1) {
                 winner.played++; loser.played++;
                 winner.won++; loser.lost++;
+                winner.status = 'active';
+                loser.status = 'eliminated';
+                
                 if (winner.score < MAX_SCORE) {
                     winner.score = Math.min(winner.score + 3, MAX_SCORE);
+                }
+                
+                if (bracketType === 'winners') {
+                    addToLostBracket(loser);
                 }
             } else if (winner && (!loser || loser.id === -1)) {
                 winner.played++; winner.won++;
@@ -1058,21 +1295,13 @@
                 for (let i = 0; i < winners.length; i += 2) {
                     if (i + 1 < winners.length) {
                         matches.push({
-                            round: nextRound,
-                            player1: winners[i],
-                            player2: winners[i + 1],
-                            winner: null,
-                            score1: null,
-                            score2: null
+                            round: nextRound, player1: winners[i], player2: winners[i + 1],
+                            winner: null, loser: null, score1: null, score2: null
                         });
                     } else {
                         matches.push({
-                            round: nextRound,
-                            player1: winners[i],
-                            player2: { id: -1, name: 'BYE' },
-                            winner: winners[i].id,
-                            score1: null,
-                            score2: null
+                            round: nextRound, player1: winners[i], player2: { id: -1, name: 'BYE' },
+                            winner: winners[i].id, loser: null, score1: null, score2: null
                         });
                     }
                 }
@@ -1083,34 +1312,65 @@
             updateDisplay();
         }
         
-        // Check if tournament is complete
-        function checkTournamentComplete() {
-            let maxRound = 0;
-            matches.forEach(m => { if (m.round > maxRound) maxRound = m.round; });
+        function addToLostBracket(loser) {
+            if (!loser || loser.id === -1) return;
             
-            let finalMatches = matches.filter(m => m.round === maxRound);
+            let maxRound = 0;
+            lostMatches.forEach(m => { if (m.round > maxRound) maxRound = m.round; });
+            
+            let currentRoundMatches = lostMatches.filter(m => m.round === maxRound && !m.player2);
+            
+            if (currentRoundMatches.length > 0) {
+                let match = currentRoundMatches[0];
+                match.player2 = loser;
+                if (match.player1.id === -1) {
+                    match.winner = loser.id;
+                }
+            } else {
+                lostMatches.push({
+                    round: maxRound + 1,
+                    player1: loser,
+                    player2: null,
+                    winner: null,
+                    loser: null,
+                    score1: null,
+                    score2: null
+                });
+            }
+        }
+        
+        function checkTournamentComplete() {
+            let maxWinnersRound = 0;
+            winnersMatches.forEach(m => { if (m.round > maxWinnersRound) maxWinnersRound = m.round; });
+            
+            let finalMatches = winnersMatches.filter(m => m.round === maxWinnersRound);
             if (finalMatches.length === 1 && finalMatches[0].winner !== null) {
                 let champion = players.find(p => p.id === finalMatches[0].winner);
                 let runnerUp = finalMatches[0].player1.id === finalMatches[0].winner ? 
                               players.find(p => p.id === finalMatches[0].player2.id) :
                               players.find(p => p.id === finalMatches[0].player1.id);
                 
-                if (champion && prizes[0]) champion.prize = prizes[0].position + ' Place';
-                if (runnerUp && prizes[1]) runnerUp.prize = prizes[1].position + ' Place';
+                if (champion) {
+                    champion.prize = prizes[0] ? prizes[0].position + ' Place' : null;
+                    champion.status = 'winner';
+                    document.getElementById('championName').value = champion.name;
+                    championName = champion.name;
+                }
+                if (runnerUp && prizes[1]) {
+                    runnerUp.prize = prizes[1].position + ' Place';
+                    document.getElementById('runnerupName').value = runnerUp.name;
+                    runnerupName = runnerUp.name;
+                }
+                saveAllData();
             }
         }
         
-        // Toggle paid
         function togglePaid(id) {
             let player = players.find(p => p.id === id);
-            if (player) {
-                player.paid = !player.paid;
-                saveAllData();
-            }
+            if (player) { player.paid = !player.paid; saveAllData(); }
             updateDisplay();
         }
         
-        // Change score
         function changeScore(id, delta) {
             let player = players.find(p => p.id === id);
             if (player) {
@@ -1123,26 +1383,26 @@
             updateDisplay();
         }
         
-        // Reset
         function resetAll() {
-            if (confirm('Reset bracket? This will keep players but clear matches.')) {
-                matches = [];
-                players.forEach(p => { p.prize = null; });
+            if (confirm('Reset brackets? This will keep players but clear matches.')) {
+                winnersMatches = []; lostMatches = [];
+                players.forEach(p => { p.prize = null; p.status = 'active'; });
                 saveAllData();
                 updateDisplay();
             }
         }
         
-        // Update display
         function updateDisplay() {
             showPlayers();
-            showBracket();
+            showBracket('winners');
+            showBracket('lost');
             updateScoreboard();
             showWinners();
             document.getElementById('totalPlayers').textContent = players.length;
+            document.getElementById('activePlayers').textContent = players.filter(p => p.status === 'active').length;
+            document.getElementById('eliminatedPlayers').textContent = players.filter(p => p.status === 'eliminated' || p.status === 'winner').length;
         }
         
-        // Show players
         function showPlayers() {
             let div = document.getElementById('playersList');
             if (players.length === 0) {
@@ -1151,22 +1411,23 @@
             }
             div.innerHTML = players.map(p => {
                 let badges = '';
-                if (p.prize === '1st Place') badges = ' <span class="winner-badge">🏆 Champion</span>';
-                else if (p.prize === '2nd Place') badges = ' <span class="runnerup-badge">🥈 Runner-up</span>';
+                if (p.status === 'winner') badges = ' <span class="winner-badge">🏆 Winner</span>';
+                else if (p.status === 'eliminated') badges = ' <span class="lost-badge">💔 Lost</span>';
+                if (p.prize) badges += ' <span class="runnerup-badge">' + p.prize + '</span>';
                 
                 return `<div class="player-tag">
                     ${p.name} ${badges}
-                    ${matches.length === 0 ? `<button onclick="removePlayer(${p.id})">X</button>` : ''}
+                    ${winnersMatches.length === 0 && lostMatches.length === 0 ? `<button onclick="removePlayer(${p.id})">X</button>` : ''}
                 </div>`;
             }).join('');
         }
         
-        // Show bracket
-        function showBracket() {
-            let div = document.getElementById('bracketDisplay');
+        function showBracket(type) {
+            let div = document.getElementById(type === 'winners' ? 'winnersBracket' : 'lostBracket');
+            let matches = type === 'winners' ? winnersMatches : lostMatches;
             
             if (matches.length === 0) {
-                div.innerHTML = '<div class="empty-message">Add players and click "Generate Bracket" to create tournament matchups</div>';
+                div.innerHTML = '<div class="empty-message">No matches yet</div>';
                 return;
             }
             
@@ -1181,22 +1442,25 @@
             let html = '<div class="bracket">';
             for (let r = 1; r <= maxRound; r++) {
                 html += '<div class="round">';
-                html += `<div class="round-label">${r === maxRound && rounds[r]?.length === 1 ? '🏆 FINAL' : r === maxRound - 1 ? '🥈 Semi-Final' : 'Round ' + r}</div>`;
+                html += `<div class="round-label ${type === 'lost' ? 'lost-round-label' : ''}">${r === maxRound && rounds[r]?.length === 1 ? (type === 'winners' ? '🏆 FINAL' : '💔 Final') : 'Round ' + r}</div>`;
                 
                 if (rounds[r]) {
                     rounds[r].forEach(match => {
                         let idx = matches.indexOf(match);
                         let isFinal = r === maxRound && rounds[r].length === 1;
                         
-                        html += `<div class="match-box${isFinal ? ' champion' : ''}">`;
+                        html += `<div class="match-box${isFinal ? ' champion' : ''} ${type === 'lost' ? 'lost-match' : ''}">`;
                         
                         [match.player1, match.player2].forEach((player, pIdx) => {
                             if (!player) return;
                             let cls = 'player-row';
                             if (match.winner === player.id) cls += ' selected';
                             if (player.id === -1) cls += ' selected';
+                            if (match.loser === player.id) cls += ' eliminated';
                             
-                            html += `<div class="${cls}" onclick="pickWinner(${idx}, ${player.id})">
+                            let clickHandler = player.id !== -1 ? `pickWinner(${idx}, ${player.id}, '${type}')` : '';
+                            
+                            html += `<div class="${cls}" onclick="${clickHandler}">
                                 <span>${player.name}</span>
                                 ${match.score1 !== null && pIdx === 0 ? `<span class="match-score">${match.score1}</span>` : ''}
                                 ${match.score2 !== null && pIdx === 1 ? `<span class="match-score">${match.score2}</span>` : ''}
@@ -1215,40 +1479,38 @@
             div.innerHTML = html;
         }
         
-        // Show winners
         function showWinners() {
             let winnersDiv = document.getElementById('winnersDisplay');
             let winnersList = document.getElementById('winnersList');
             
-            let winners = players.filter(p => p.prize !== null);
-            if (winners.length === 0) {
+            let allResults = players.filter(p => p.status === 'winner' || p.status === 'eliminated' || p.prize !== null);
+            if (allResults.length === 0) {
                 winnersDiv.style.display = 'none';
                 return;
             }
             
             winnersDiv.style.display = 'block';
-            winnersList.innerHTML = winners.map(p => {
+            winnersList.innerHTML = allResults.map(p => {
                 let prizeIndex = prizes.findIndex(pr => pr.position + ' Place' === p.prize);
-                let prizeAmount = prizeIndex >= 0 ? prizes[prizeIndex].amount : '0';
-                let emoji = p.prize === '1st Place' ? '🥇' : p.prize === '2nd Place' ? '🥈' : '🏅';
+                let prizeAmount = prizeIndex >= 0 ? prizes[prizeIndex].amount : '-';
+                let emoji = p.status === 'winner' ? '👑' : '💔';
                 
                 return `
-                    <div style="background:#0f3460; padding:20px; border-radius:10px; text-align:center; min-width:200px;">
+                    <div style="background:#0f3460; padding:20px; border-radius:10px; text-align:center; min-width:180px; border:2px solid ${p.status === 'winner' ? '#ffd700' : '#e94560'};">
                         <div style="font-size:40px;">${emoji}</div>
-                        <div style="font-size:18px; font-weight:bold; color:#ffd700;">${p.name}</div>
-                        <div style="color:#aaa;">${p.prize}</div>
-                        <div style="font-size:24px; font-weight:bold; color:#4caf50; margin-top:10px;">${prizeAmount}</div>
+                        <div style="font-size:16px; font-weight:bold; color:#ffd700;">${p.name}</div>
+                        <div style="color:#aaa;">${p.status === 'winner' ? 'Winner' : 'Lost Player'} | ${p.prize || '-'}</div>
+                        <div style="font-size:20px; font-weight:bold; color:#4caf50; margin-top:5px;">${prizeAmount}</div>
                     </div>
                 `;
             }).join('');
         }
         
-        // Update scoreboard
         function updateScoreboard() {
             let tbody = document.getElementById('scoreTableBody');
             
             if (players.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="10" style="text-align:center;color:#666;padding:30px;">No players added</td></tr>';
+                tbody.innerHTML = '<tr><td colspan="11" style="text-align:center;color:#666;padding:30px;">No players added</td></tr>';
                 return;
             }
             
@@ -1260,11 +1522,13 @@
             tbody.innerHTML = sorted.map((p, i) => {
                 let prizeIndex = prizes.findIndex(pr => pr.position + ' Place' === p.prize);
                 let prizeAmount = prizeIndex >= 0 ? prizes[prizeIndex].amount : '-';
+                let statusClass = p.status === 'winner' ? 'status-winner' : p.status === 'eliminated' ? 'status-eliminated' : 'status-active';
                 
                 return `
                 <tr>
                     <td>${i + 1}</td>
                     <td><strong>${p.name}</strong></td>
+                    <td><span class="status-badge ${statusClass}">${p.status === 'eliminated' ? 'Lost' : p.status}</span></td>
                     <td>${p.played}</td>
                     <td>${p.won}</td>
                     <td>${p.drawn}</td>
@@ -1286,8 +1550,9 @@
         // Initialize
         updateHostDisplay();
         renderPrizes();
-        renderHallOfFame();
+        renderHistoryLists();
         updateDisplay();
+        switchBracket(currentBracket);
     </script>
 </body>
 </html>
