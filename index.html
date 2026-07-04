@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tournament Bracket • Knockout with Prizes & Winners</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #1a1a2e;
+            color: white;
+            padding: 20px;
+            margin: 0;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #ffd700;
+            margin-bottom: 10px;
+            font-size: 32px;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #aaa;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+        
+        h2 {
+            color: #ffd700;
+            margin-top: 30px;
+            border-bottom: 2px solid #ffd700;
+            padding-bottom: 10px;
+        }
+        
+        h3 {
+            color: #ffd700;
+            margin: 15px 0;
+        }
+        
+        /* Hall of Fame */
+        .hall-of-fame {
+            background: linear-gradient(135deg, #1a1a2e, #0f3460);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border: 2px solid #ffd700;
+        }
+        
+        .hall-of-fame h3 {
+            text-align: center;
+            color: #ffd700;
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+        
+        .winners-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+        }
+        
+        .winner-record {
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid #ffd700;
+            padding: 15px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            position: relative;
+        }
+        
+        .winner-record .trophy {
+            font-size: 40px;
+        }
+        
+        .winner-info {
+            flex: 1;
+        }
+        
+        .winner-name {
+            font-size: 20px;
+            font-weight: bold;
+            color: #ffd700;
+            margin-bottom: 5px;
+        }
+        
+        .winner-details {
+            font-size: 12px;
+            color: #aaa;
+        }
+        
+        .edit-winner-btn {
+            background: #2196F3;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+        
+        .delete-winner-btn {
+            background: #e94560;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+            margin-top: 5px;
+            margin-left: 5px;
+        }
+        
+        /* Host Panel */
+        .host-panel {
+            background: linear-gradient(135deg, #ffd700, #ff8c00);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            color: #000;
+        }
+        
+        .host-panel h3 {
+            color: #000;
+            margin-bottom: 15px;
+        }
+        
+        .host-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        
+        .host-card {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px;
+            border-radius: 8px;
+            color: white;
+        }
+        
+        .host-card h4 {
+            color: #ffd700;
+            margin-bottom: 10px;
+        }
+        
+        .host-card input {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0;
+            border: 1px solid #ffd700;
+            border-radius: 5px;
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            font-size: 14px;
+        }
+        
+        /* Prize Pool Section */
+        .prize-pool {
+            background: linear-gradient(135deg, #4caf50, #2196F3);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .prize-pool h3 {
+            color: white;
+            margin-bottom: 15px;
+            text-align: center;
+            font-size: 24px;
+        }
+        
+        .prize-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .prize-card {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            position: relative;
+        }
+        
+        .prize-card.first {
+            border-color: #ffd700;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+            background: rgba(255, 215, 0, 0.2);
+        }
+        
+        .prize-card.second {
+            border-color: #c0c0c0;
+            box-shadow: 0 0 15px rgba(192, 192, 192, 0.3);
+        }
+        
+        .prize-card.third {
+            border-color: #cd7f32;
+            box-shadow: 0 0 10px rgba(205, 127, 50, 0.3);
+        }
+        
+        .prize-position {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        
+        .prize-label {
+            font-size: 14px;
+            color: #ddd;
+            margin-bottom: 5px;
+        }
+        
+        .prize-input {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            border-radius: 8px;
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            font-size: 18px;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        .prize-input:focus {
+            border-color: #ffd700;
+            outline: none;
+        }
+        
+        .add-prize-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px dashed rgba(255, 255, 255, 0.5);
+            padding: 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            width: 100%;
+            transition: all 0.3s;
+        }
+        
+        .add-prize-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            border-color: #ffd700;
+        }
+        
+        .remove-prize-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #e94560;
+            color: white;
+            border: none;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .total-prize {
+            text-align: center;
+            font-size: 20px;
+            color: #ffd700;
+            margin-top: 15px;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 8px;
+        }
+        
+        .controls {
+            background: #16213e;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+        
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        
+        input, select {
+            padding: 10px;
+            border: 1px solid #0f3460;
+            border-radius: 5px;
+            background: #0f3460;
+            color: white;
+            font-size: 16px;
+        }
+        
+        input {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        select {
+            min-width: 150px;
+        }
+        
+        button {
+            padding: 10px 20px;
+            background: #e94560;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            white-space: nowrap;
+            transition: all 0.3s;
+        }
+        
+        button:hover {
+            background: #c23152;
+            transform: translateY(-2px);
+        }
+        
+        button.green {
+            background: #4caf50;
+        }
+        
+        button.green:hover {
+            background: #45a049;
+        }
+        
+        button.blue {
+            background: #2196F3;
+        }
+        
+        button.blue:hover {
+            background: #1976D2;
+        }
+        
+        button.gold {
+            background: #ffd700;
+            color: #000;
+            font-weight: bold;
+        }
+        
+        .players-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .player-tag {
+            background: #0f3460;
+            padding: 8px 15px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        
+        .player-tag button {
+            background: #e94560;
+            padding: 2px 8px;
+            font-size: 12px;
+            border-radius: 50%;
+        }
+        
+        .winner-badge {
+            background: #ffd700;
+            color: #000;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+        
+        .runnerup-badge {
+            background: #c0c0c0;
+            color: #000;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+        
+        /* Tournament Info Bar */
+        .tournament-info {
+            background: #16213e;
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .info-label {
+            color: #aaa;
+            font-size: 12px;
+        }
+        
+        .info-value {
+            color: #ffd700;
+            font-weight: bold;
+            font-size: 16px;
+        }
+        
+        /* Bracket Area */
+        .bracket-area {
+            background: #16213e;
+            padding: 30px;
+            border-radius: 10px;
+            overflow-x: auto;
+            margin-bottom: 30px;
+        }
+        
+        .bracket {
+            display: flex;
+            gap: 30px;
+            min-width: fit-content;
+            padding: 20px;
+        }
+        
+        .round {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            min-width: 180px;
+        }
+        
+        .round-label {
+            text-align: center;
+            font-weight: bold;
+            color: #ffd700;
+            font-size: 16px;
+            margin-bottom: 5px;
+            background: #0f3460;
+            padding: 8px;
+            border-radius: 5px;
+        }
+        
+        .match-box {
+            background: #0f3460;
+            border: 2px solid #1a1a2e;
+            border-radius: 10px;
+            padding: 10px;
+        }
+        
+        .match-box.champion {
+            border-color: #ffd700;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+        }
+        
+        .player-row {
+            padding: 8px;
+            margin: 3px 0;
+            background: #1a1a2e;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .player-row:hover {
+            background: #e94560;
+        }
+        
+        .player-row.selected {
+            background: #4caf50;
+            font-weight: bold;
+        }
+        
+        .match-score {
+            font-weight: bold;
+            color: #ffd700;
+            margin-left: 10px;
+        }
+        
+        .vs {
+            text-align: center;
+            color: #ffd700;
+            margin: 3px 0;
+            font-size: 12px;
+        }
+        
+        .empty-message {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+            font-size: 18px;
+        }
+        
+        /* Scoreboard */
+        .scoreboard {
+            background: #16213e;
+            padding: 20px;
+            border-radius: 10px;
+            overflow-x: auto;
+            margin-bottom: 30px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        
+        th {
+            background: #0f3460;
+            padding: 12px;
+            text-align: left;
+            font-weight: bold;
+            color: #ffd700;
+            border-bottom: 2px solid #ffd700;
+            font-size: 13px;
+        }
+        
+        td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #0f3460;
+            font-size: 13px;
+        }
+        
+        .paid-checkbox {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: #4caf50;
+        }
+        
+        .score-btn {
+            background: #2196F3;
+            color: white;
+            border: none;
+            width: 28px;
+            height: 28px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            margin: 0 2px;
+        }
+        
+        .score-btn:disabled {
+            background: #666;
+            cursor: not-allowed;
+        }
+        
+        .paid-badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 5px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+        
+        .paid-yes { background: #4caf50; color: white; }
+        .paid-no { background: #e94560; color: white; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏆 Tournament Knockout Bracket</h1>
+        <p class="subtitle">Single Elimination • Prize Management • Hall of Fame • Auto-Save</p>
+        
+        <!-- Hall of Fame - Permanent Winners -->
+        <div class="hall-of-fame">
+            <h3>🏆 Hall of Fame - Tournament Champions</h3>
+            <div class="winners-list" id="winnersHallOfFame">
+                <div style="color:#aaa; text-align:center; width:100%;">No champions yet. Complete a tournament to add winners!</div>
+            </div>
+        </div>
+        
+        <!-- Host & Co-Host Panel -->
+        <div class="host-panel">
+            <h3>👑 Tournament Management</h3>
+            <div class="host-grid">
+                <div class="host-card">
+                    <h4>🎯 Host</h4>
+                    <input type="text" id="hostName" placeholder="Host name" onchange="saveAllData()">
+                </div>
+                <div class="host-card">
+                    <h4>🤝 Co-Host</h4>
+                    <input type="text" id="coHostName" placeholder="Co-Host name" onchange="saveAllData()">
+                </div>
+            </div>
+        </div>
+        
+        <!-- Prize Pool Section -->
+        <div class="prize-pool">
+            <h3>💰 Prize Pool</h3>
+            <div class="prize-grid" id="prizeGrid"></div>
+            <button class="add-prize-btn" onclick="addPrize()">➕ Add More Prize Position</button>
+            <div class="total-prize" id="totalPrize">Total Prize Pool: $0</div>
+        </div>
+        
+        <!-- Tournament Info Bar -->
+        <div class="tournament-info">
+            <div class="info-item">
+                <span>👑</span>
+                <div>
+                    <div class="info-label">Host</div>
+                    <div class="info-value" id="displayHost">-</div>
+                </div>
+            </div>
+            <div class="info-item">
+                <span>🤝</span>
+                <div>
+                    <div class="info-label">Co-Host</div>
+                    <div class="info-value" id="displayCoHost">-</div>
+                </div>
+            </div>
+            <div class="info-item">
+                <span>👥</span>
+                <div>
+                    <div class="info-label">Total Players</div>
+                    <div class="info-value" id="totalPlayers">0</div>
+                </div>
+            </div>
+            <div class="info-item">
+                <span>💰</span>
+                <div>
+                    <div class="info-label">Prize Pool</div>
+                    <div class="info-value" id="prizePoolDisplay">$0</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Controls -->
+        <div class="controls">
+            <div class="input-group">
+                <input type="text" id="playerInput" placeholder="Enter player name..." onkeypress="if(event.key==='Enter') addPlayer()">
+                <button onclick="addPlayer()">➕ Add Player</button>
+                <button class="green" onclick="generateBracket()">🎲 Generate Bracket</button>
+                <button onclick="resetAll()">🔄 Reset</button>
+            </div>
+            <div id="playersList" class="players-tags"></div>
+        </div>
+        
+        <!-- Knockout Bracket -->
+        <h2>🏆 Knockout Stage</h2>
+        <div class="bracket-area">
+            <div id="bracketDisplay"></div>
+        </div>
+        
+        <!-- Current Tournament Winners -->
+        <div id="winnersDisplay" style="display:none; background:#16213e; padding:20px; border-radius:10px; margin-bottom:30px;">
+            <h2>🎉 Current Tournament Winners</h2>
+            <div id="winnersList" style="display:flex; gap:20px; flex-wrap:wrap; justify-content:center;"></div>
+            <div style="text-align:center; margin-top:15px;">
+                <button class="gold" onclick="saveWinnersToHallOfFame()">💾 Save Winners to Hall of Fame</button>
+            </div>
+        </div>
+        
+        <!-- Stats Scoreboard -->
+        <h2>📋 Player Stats • Payment & Scoreboard (Max: 15 Points)</h2>
+        <div class="scoreboard">
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Player Name</th>
+                        <th>P</th>
+                        <th>W</th>
+                        <th>D</th>
+                        <th>L</th>
+                        <th>Paid</th>
+                        <th>Score</th>
+                        <th>Prize</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="scoreTableBody"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        // Load data from localStorage
+        function loadData() {
+            let saved = localStorage.getItem('tournamentData');
+            if (saved) {
+                let data = JSON.parse(saved);
+                players = data.players || [];
+                matches = data.matches || [];
+                prizes = data.prizes || [
+                    { position: '1st', emoji: '🥇', amount: '500', class: 'first' },
+                    { position: '2nd', emoji: '🥈', amount: '300', class: 'second' }
+                ];
+                hostInfo = data.hostInfo || { host: 'Admin', coHost: 'Moderator' };
+                return true;
+            }
+            return false;
+        }
+        
+        // Save all data to localStorage
+        function saveAllData() {
+            // Update host info from inputs
+            hostInfo.host = document.getElementById('hostName').value || 'Admin';
+            hostInfo.coHost = document.getElementById('coHostName').value || 'Moderator';
+            
+            // Update prize amounts from inputs
+            prizes.forEach((prize, index) => {
+                let input = document.getElementById('prizeAmount' + index);
+                if (input) {
+                    prize.amount = input.value || '0';
+                }
+            });
+            
+            let data = {
+                players: players,
+                matches: matches,
+                prizes: prizes,
+                hostInfo: hostInfo
+            };
+            
+            localStorage.setItem('tournamentData', JSON.stringify(data));
+            
+            // Update displays
+            document.getElementById('displayHost').textContent = hostInfo.host;
+            document.getElementById('displayCoHost').textContent = hostInfo.coHost;
+            updatePrizeTotal();
+        }
+        
+        let players = [];
+        let matches = [];
+        let prizes = [
+            { position: '1st', emoji: '🥇', amount: '500', class: 'first' },
+            { position: '2nd', emoji: '🥈', amount: '300', class: 'second' }
+        ];
+        const MAX_SCORE = 15;
+        
+        // Hall of Fame
+        let hallOfFame = JSON.parse(localStorage.getItem('tournamentHallOfFame') || '[]');
+        
+        // Host info
+        let hostInfo = { host: 'Admin', coHost: 'Moderator' };
+        
+        // Load saved data on startup
+        if (loadData()) {
+            // Data loaded successfully
+        }
+        
+        // Update host info display
+        function updateHostDisplay() {
+            document.getElementById('hostName').value = hostInfo.host;
+            document.getElementById('coHostName').value = hostInfo.coHost;
+            document.getElementById('displayHost').textContent = hostInfo.host;
+            document.getElementById('displayCoHost').textContent = hostInfo.coHost;
+        }
+        
+        // Save winners to Hall of Fame
+        function saveWinnersToHallOfFame() {
+            let winners = players.filter(p => p.prize !== null);
+            if (winners.length === 0) {
+                alert('No winners to save! Complete the tournament first.');
+                return;
+            }
+            
+            winners.forEach(winner => {
+                let prizeIndex = prizes.findIndex(pr => pr.position + ' Place' === winner.prize);
+                let prizeAmount = prizeIndex >= 0 ? prizes[prizeIndex].amount : '0';
+                
+                hallOfFame.push({
+                    id: Date.now() + Math.random(),
+                    name: winner.name,
+                    position: winner.prize,
+                    prizeAmount: prizeAmount,
+                    date: new Date().toLocaleDateString(),
+                    host: hostInfo.host,
+                    coHost: hostInfo.coHost
+                });
+            });
+            
+            localStorage.setItem('tournamentHallOfFame', JSON.stringify(hallOfFame));
+            renderHallOfFame();
+            alert('Winners saved to Hall of Fame!');
+        }
+        
+        // Edit Hall of Fame winner
+        function editWinner(id) {
+            let winner = hallOfFame.find(w => w.id === id);
+            if (!winner) return;
+            
+            let newName = prompt('Edit winner name:', winner.name);
+            if (newName && newName.trim()) {
+                winner.name = newName.trim();
+                localStorage.setItem('tournamentHallOfFame', JSON.stringify(hallOfFame));
+                renderHallOfFame();
+            }
+        }
+        
+        // Delete Hall of Fame winner
+        function deleteWinner(id) {
+            if (confirm('Remove this winner from Hall of Fame?')) {
+                hallOfFame = hallOfFame.filter(w => w.id !== id);
+                localStorage.setItem('tournamentHallOfFame', JSON.stringify(hallOfFame));
+                renderHallOfFame();
+            }
+        }
+        
+        // Render Hall of Fame
+        function renderHallOfFame() {
+            let div = document.getElementById('winnersHallOfFame');
+            
+            if (hallOfFame.length === 0) {
+                div.innerHTML = '<div style="color:#aaa; text-align:center; width:100%;">No champions yet. Complete a tournament and save winners!</div>';
+                return;
+            }
+            
+            div.innerHTML = hallOfFame.map(winner => {
+                let emoji = winner.position === '1st Place' ? '🥇' : 
+                           winner.position === '2nd Place' ? '🥈' : '🏅';
+                
+                return `
+                    <div class="winner-record">
+                        <div class="trophy">${emoji}</div>
+                        <div class="winner-info">
+                            <div class="winner-name">${winner.name}</div>
+                            <div class="winner-details">
+                                ${winner.position} • ${winner.prizeAmount}<br>
+                                Date: ${winner.date}<br>
+                                Host: ${winner.host} | Co-Host: ${winner.coHost}
+                            </div>
+                            <button class="edit-winner-btn" onclick="editWinner(${winner.id})">✏️ Edit</button>
+                            <button class="delete-winner-btn" onclick="deleteWinner(${winner.id})">🗑️ Delete</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+        
+        // Add prize position
+        function addPrize() {
+            let positionNum = prizes.length + 1;
+            let positionText = positionNum + 'th';
+            if (positionNum === 1) positionText = '1st';
+            else if (positionNum === 2) positionText = '2nd';
+            else if (positionNum === 3) positionText = '3rd';
+            
+            let emoji = '🎖️';
+            if (positionNum === 3) emoji = '🥉';
+            
+            prizes.push({
+                position: positionText,
+                emoji: emoji,
+                amount: '100',
+                class: positionNum === 3 ? 'third' : ''
+            });
+            
+            renderPrizes();
+            saveAllData();
+        }
+        
+        // Remove prize position
+        function removePrize(index) {
+            if (prizes.length <= 2) {
+                alert('Must have at least 1st and 2nd place prizes');
+                return;
+            }
+            prizes.splice(index, 1);
+            renderPrizes();
+            saveAllData();
+        }
+        
+        // Render prizes
+        function renderPrizes() {
+            let grid = document.getElementById('prizeGrid');
+            let html = '';
+            
+            prizes.forEach((prize, index) => {
+                html += `
+                    <div class="prize-card ${prize.class}">
+                        ${index >= 2 ? `<button class="remove-prize-btn" onclick="removePrize(${index})">✕</button>` : ''}
+                        <div class="prize-position">${prize.emoji}</div>
+                        <div class="prize-label">${prize.position} Place</div>
+                        <input type="text" class="prize-input" id="prizeAmount${index}" 
+                               value="${prize.amount}" onchange="saveAllData()" 
+                               placeholder="Prize (text/number)">
+                    </div>
+                `;
+            });
+            
+            grid.innerHTML = html;
+            updatePrizeTotal();
+        }
+        
+        // Update total prize pool
+        function updatePrizeTotal() {
+            let totalText = prizes.map(p => p.amount).join(' + ');
+            document.getElementById('totalPrize').textContent = 'Prize Pool: ' + totalText;
+            
+            // Try to calculate numeric total
+            let numericTotal = 0;
+            let allNumeric = true;
+            prizes.forEach(p => {
+                let num = parseFloat(p.amount);
+                if (!isNaN(num)) {
+                    numericTotal += num;
+                } else {
+                    allNumeric = false;
+                }
+            });
+            
+            if (allNumeric) {
+                document.getElementById('prizePoolDisplay').textContent = '$' + numericTotal;
+            } else {
+                document.getElementById('prizePoolDisplay').textContent = totalText;
+            }
+        }
+        
+        // Add player
+        function addPlayer() {
+            let input = document.getElementById('playerInput');
+            let name = input.value.trim();
+            
+            if (name === '') {
+                alert('Please enter a player name');
+                return;
+            }
+            
+            if (players.find(p => p.name.toLowerCase() === name.toLowerCase())) {
+                alert('Player already exists');
+                return;
+            }
+            
+            players.push({
+                id: Date.now(),
+                name: name,
+                paid: false,
+                score: 0,
+                played: 0,
+                won: 0,
+                drawn: 0,
+                lost: 0,
+                prize: null
+            });
+            
+            input.value = '';
+            saveAllData();
+            updateDisplay();
+        }
+        
+        // Remove player
+        function removePlayer(id) {
+            if (matches.length > 0) {
+                if (confirm('Removing a player will reset the bracket. Continue?')) {
+                    matches = [];
+                } else {
+                    return;
+                }
+            }
+            
+            players = players.filter(p => p.id !== id);
+            saveAllData();
+            updateDisplay();
+        }
+        
+        // Generate knockout bracket
+        function generateBracket() {
+            if (players.length < 2) {
+                alert('Need at least 2 players to generate a bracket');
+                return;
+            }
+            
+            players.forEach(p => {
+                p.played = 0; p.won = 0; p.drawn = 0; p.lost = 0;
+                p.prize = null;
+            });
+            
+            let shuffled = [...players].sort(() => Math.random() - 0.5);
+            
+            matches = [];
+            for (let i = 0; i < shuffled.length; i += 2) {
+                if (i + 1 < shuffled.length) {
+                    matches.push({
+                        round: 1,
+                        player1: shuffled[i],
+                        player2: shuffled[i + 1],
+                        winner: null,
+                        score1: null,
+                        score2: null
+                    });
+                } else {
+                    matches.push({
+                        round: 1,
+                        player1: shuffled[i],
+                        player2: { id: -1, name: 'BYE' },
+                        winner: shuffled[i].id,
+                        score1: null,
+                        score2: null
+                    });
+                }
+            }
+            
+            saveAllData();
+            updateDisplay();
+        }
+        
+        // Select knockout winner
+        function pickWinner(matchIndex, playerId) {
+            if (playerId === -1) return;
+            
+            let match = matches[matchIndex];
+            let winner = players.find(p => p.id === playerId);
+            let loser = match.player1.id === playerId ? match.player2 : match.player1;
+            
+            match.score1 = Math.floor(Math.random() * 5);
+            match.score2 = Math.floor(Math.random() * 4);
+            if (match.player2.id === playerId) {
+                if (match.score2 <= match.score1) match.score2 = match.score1 + 1;
+            } else {
+                if (match.score1 <= match.score2) match.score1 = match.score2 + 1;
+            }
+            match.winner = playerId;
+            
+            if (winner && loser && loser.id !== -1) {
+                winner.played++; loser.played++;
+                winner.won++; loser.lost++;
+                if (winner.score < MAX_SCORE) {
+                    winner.score = Math.min(winner.score + 3, MAX_SCORE);
+                }
+            } else if (winner && (!loser || loser.id === -1)) {
+                winner.played++; winner.won++;
+            }
+            
+            let currentRound = match.round;
+            let roundMatches = matches.filter(m => m.round === currentRound);
+            
+            if (roundMatches.every(m => m.winner !== null) && roundMatches.length > 1) {
+                let winners = roundMatches.map(m => {
+                    return m.winner === m.player1.id ? m.player1 : m.player2;
+                }).filter(w => w.id !== -1);
+                
+                let nextRound = currentRound + 1;
+                for (let i = 0; i < winners.length; i += 2) {
+                    if (i + 1 < winners.length) {
+                        matches.push({
+                            round: nextRound,
+                            player1: winners[i],
+                            player2: winners[i + 1],
+                            winner: null,
+                            score1: null,
+                            score2: null
+                        });
+                    } else {
+                        matches.push({
+                            round: nextRound,
+                            player1: winners[i],
+                            player2: { id: -1, name: 'BYE' },
+                            winner: winners[i].id,
+                            score1: null,
+                            score2: null
+                        });
+                    }
+                }
+            }
+            
+            checkTournamentComplete();
+            saveAllData();
+            updateDisplay();
+        }
+        
+        // Check if tournament is complete
+        function checkTournamentComplete() {
+            let maxRound = 0;
+            matches.forEach(m => { if (m.round > maxRound) maxRound = m.round; });
+            
+            let finalMatches = matches.filter(m => m.round === maxRound);
+            if (finalMatches.length === 1 && finalMatches[0].winner !== null) {
+                let champion = players.find(p => p.id === finalMatches[0].winner);
+                let runnerUp = finalMatches[0].player1.id === finalMatches[0].winner ? 
+                              players.find(p => p.id === finalMatches[0].player2.id) :
+                              players.find(p => p.id === finalMatches[0].player1.id);
+                
+                if (champion && prizes[0]) champion.prize = prizes[0].position + ' Place';
+                if (runnerUp && prizes[1]) runnerUp.prize = prizes[1].position + ' Place';
+            }
+        }
+        
+        // Toggle paid
+        function togglePaid(id) {
+            let player = players.find(p => p.id === id);
+            if (player) {
+                player.paid = !player.paid;
+                saveAllData();
+            }
+            updateDisplay();
+        }
+        
+        // Change score
+        function changeScore(id, delta) {
+            let player = players.find(p => p.id === id);
+            if (player) {
+                let newScore = player.score + delta;
+                if (newScore >= 0 && newScore <= MAX_SCORE) {
+                    player.score = newScore;
+                    saveAllData();
+                }
+            }
+            updateDisplay();
+        }
+        
+        // Reset
+        function resetAll() {
+            if (confirm('Reset bracket? This will keep players but clear matches.')) {
+                matches = [];
+                players.forEach(p => { p.prize = null; });
+                saveAllData();
+                updateDisplay();
+            }
+        }
+        
+        // Update display
+        function updateDisplay() {
+            showPlayers();
+            showBracket();
+            updateScoreboard();
+            showWinners();
+            document.getElementById('totalPlayers').textContent = players.length;
+        }
+        
+        // Show players
+        function showPlayers() {
+            let div = document.getElementById('playersList');
+            if (players.length === 0) {
+                div.innerHTML = '<span style="color:#666;">No players added</span>';
+                return;
+            }
+            div.innerHTML = players.map(p => {
+                let badges = '';
+                if (p.prize === '1st Place') badges = ' <span class="winner-badge">🏆 Champion</span>';
+                else if (p.prize === '2nd Place') badges = ' <span class="runnerup-badge">🥈 Runner-up</span>';
+                
+                return `<div class="player-tag">
+                    ${p.name} ${badges}
+                    ${matches.length === 0 ? `<button onclick="removePlayer(${p.id})">X</button>` : ''}
+                </div>`;
+            }).join('');
+        }
+        
+        // Show bracket
+        function showBracket() {
+            let div = document.getElementById('bracketDisplay');
+            
+            if (matches.length === 0) {
+                div.innerHTML = '<div class="empty-message">Add players and click "Generate Bracket" to create tournament matchups</div>';
+                return;
+            }
+            
+            let rounds = {};
+            let maxRound = 0;
+            matches.forEach(m => {
+                if (!rounds[m.round]) rounds[m.round] = [];
+                rounds[m.round].push(m);
+                if (m.round > maxRound) maxRound = m.round;
+            });
+            
+            let html = '<div class="bracket">';
+            for (let r = 1; r <= maxRound; r++) {
+                html += '<div class="round">';
+                html += `<div class="round-label">${r === maxRound && rounds[r]?.length === 1 ? '🏆 FINAL' : r === maxRound - 1 ? '🥈 Semi-Final' : 'Round ' + r}</div>`;
+                
+                if (rounds[r]) {
+                    rounds[r].forEach(match => {
+                        let idx = matches.indexOf(match);
+                        let isFinal = r === maxRound && rounds[r].length === 1;
+                        
+                        html += `<div class="match-box${isFinal ? ' champion' : ''}">`;
+                        
+                        [match.player1, match.player2].forEach((player, pIdx) => {
+                            if (!player) return;
+                            let cls = 'player-row';
+                            if (match.winner === player.id) cls += ' selected';
+                            if (player.id === -1) cls += ' selected';
+                            
+                            html += `<div class="${cls}" onclick="pickWinner(${idx}, ${player.id})">
+                                <span>${player.name}</span>
+                                ${match.score1 !== null && pIdx === 0 ? `<span class="match-score">${match.score1}</span>` : ''}
+                                ${match.score2 !== null && pIdx === 1 ? `<span class="match-score">${match.score2}</span>` : ''}
+                            </div>`;
+                            
+                            if (pIdx === 0) html += '<div class="vs">VS</div>';
+                        });
+                        
+                        html += '</div>';
+                    });
+                }
+                html += '</div>';
+                if (r < maxRound) html += '<div style="display:flex;align-items:center;font-size:24px;color:#ffd700;">→</div>';
+            }
+            html += '</div>';
+            div.innerHTML = html;
+        }
+        
+        // Show winners
+        function showWinners() {
+            let winnersDiv = document.getElementById('winnersDisplay');
+            let winnersList = document.getElementById('winnersList');
+            
+            let winners = players.filter(p => p.prize !== null);
+            if (winners.length === 0) {
+                winnersDiv.style.display = 'none';
+                return;
+            }
+            
+            winnersDiv.style.display = 'block';
+            winnersList.innerHTML = winners.map(p => {
+                let prizeIndex = prizes.findIndex(pr => pr.position + ' Place' === p.prize);
+                let prizeAmount = prizeIndex >= 0 ? prizes[prizeIndex].amount : '0';
+                let emoji = p.prize === '1st Place' ? '🥇' : p.prize === '2nd Place' ? '🥈' : '🏅';
+                
+                return `
+                    <div style="background:#0f3460; padding:20px; border-radius:10px; text-align:center; min-width:200px;">
+                        <div style="font-size:40px;">${emoji}</div>
+                        <div style="font-size:18px; font-weight:bold; color:#ffd700;">${p.name}</div>
+                        <div style="color:#aaa;">${p.prize}</div>
+                        <div style="font-size:24px; font-weight:bold; color:#4caf50; margin-top:10px;">${prizeAmount}</div>
+                    </div>
+                `;
+            }).join('');
+        }
+        
+        // Update scoreboard
+        function updateScoreboard() {
+            let tbody = document.getElementById('scoreTableBody');
+            
+            if (players.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="10" style="text-align:center;color:#666;padding:30px;">No players added</td></tr>';
+                return;
+            }
+            
+            let sorted = [...players].sort((a, b) => {
+                if (b.won !== a.won) return b.won - a.won;
+                return a.lost - b.lost;
+            });
+            
+            tbody.innerHTML = sorted.map((p, i) => {
+                let prizeIndex = prizes.findIndex(pr => pr.position + ' Place' === p.prize);
+                let prizeAmount = prizeIndex >= 0 ? prizes[prizeIndex].amount : '-';
+                
+                return `
+                <tr>
+                    <td>${i + 1}</td>
+                    <td><strong>${p.name}</strong></td>
+                    <td>${p.played}</td>
+                    <td>${p.won}</td>
+                    <td>${p.drawn}</td>
+                    <td>${p.lost}</td>
+                    <td>
+                        <input type="checkbox" class="paid-checkbox" ${p.paid ? 'checked' : ''} onchange="togglePaid(${p.id})">
+                        <span class="paid-badge ${p.paid ? 'paid-yes' : 'paid-no'}">${p.paid ? 'YES' : 'NO'}</span>
+                    </td>
+                    <td><strong>${p.score} / ${MAX_SCORE}</strong></td>
+                    <td><strong style="color:#ffd700;">${prizeAmount}</strong></td>
+                    <td>
+                        <button class="score-btn" onclick="changeScore(${p.id}, -1)" ${p.score <= 0 ? 'disabled' : ''}>-</button>
+                        <button class="score-btn" onclick="changeScore(${p.id}, 1)" ${p.score >= MAX_SCORE ? 'disabled' : ''}>+</button>
+                    </td>
+                </tr>`;
+            }).join('');
+        }
+        
+        // Initialize
+        updateHostDisplay();
+        renderPrizes();
+        renderHallOfFame();
+        updateDisplay();
+    </script>
+</body>
+</html>
